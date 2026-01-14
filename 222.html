@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三角洲账号出租登记系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        // 初始化Tailwind自定义配置
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#FF7D00',
+                        dark: '#1E293B',
+                        light: '#F8FAFC',
+                        danger: '#EF4444',
+                        success: '#10B981'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .form-input-focus {
+                @apply ring-2 ring-primary/50 border-primary;
+            }
+            .card-shadow {
+                @apply shadow-lg hover:shadow-xl transition-shadow duration-300;
+            }
+            .btn-primary {
+                @apply bg-primary text-white py-3 px-6 rounded-lg font-medium hover:bg-primary/90 transition-all duration-300;
+            }
+            .btn-secondary {
+                @apply bg-secondary text-white py-3 px-6 rounded-lg font-medium hover:bg-secondary/90 transition-all duration-300;
+            }
+            .form-label {
+                @apply block text-sm font-medium text-gray-700 mb-1;
+            }
+            .form-input {
+                @apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:form-input-focus transition-colors duration-200;
+            }
+            .form-select {
+                @apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:form-input-focus transition-colors duration-200;
+            }
+            .form-textarea {
+                @apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:form-input-focus transition-colors duration-200 resize-none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- 顶部导航 -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <i class="fa fa-gamepad text-primary text-2xl"></i>
+                <h1 class="text-xl md:text-2xl font-bold text-dark">三角洲账号出租登记系统</h1>
+            </div>
+            <div class="hidden md:block text-gray-600">
+                <span class="text-sm">结算比值：1元 = 0.4M哈夫币 | 默认租期：10M哈夫币 = 1天</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+        <!-- 表单卡片 -->
+        <div class="bg-white rounded-xl card-shadow p-6 md:p-8 mb-8">
+            <form id="accountForm" class="space-y-8">
+                <!-- 第一部分：账户信息登记 -->
+                <section>
+                    <h2 class="text-xl font-bold text-dark mb-6 pb-2 border-b border-gray-200">
+                        <i class="fa fa-user-circle text-primary mr-2"></i>账户信息登记
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- 账户类型 -->
+                        <div>
+                            <label class="form-label">账户类型 <span class="text-danger">*</span></label>
+                            <div class="flex gap-4">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="accountType" value="纯币号" class="h-4 w-4 text-primary" required>
+                                    <span>纯币号</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="accountType" value="纯币+物资" class="h-4 w-4 text-primary">
+                                    <span>纯币+物资</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 常用登陆地 -->
+                        <div>
+                            <label class="form-label">常用登陆地 <span class="text-danger">*</span></label>
+                            <select name="loginLocation" class="form-select" required>
+                                <option value="">请选择省级行政区</option>
+                                <option value="北京市">北京市</option>
+                                <option value="上海市">上海市</option>
+                                <option value="广东省">广东省</option>
+                                <option value="江苏省">江苏省</option>
+                                <option value="浙江省">浙江省</option>
+                                <option value="四川省">四川省</option>
+                                <option value="湖北省">湖北省</option>
+                                <option value="湖南省">湖南省</option>
+                                <option value="河南省">河南省</option>
+                                <option value="山东省">山东省</option>
+                                <option value="其他">其他</option>
+                            </select>
+                        </div>
+
+                        <!-- 区服 -->
+                        <div>
+                            <label class="form-label">区服 <span class="text-danger">*</span></label>
+                            <div class="flex gap-4">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="server" value="QQ区" class="h-4 w-4 text-primary" required>
+                                    <span>QQ区</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="server" value="微信区" class="h-4 w-4 text-primary">
+                                    <span>微信区</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 上号方式 -->
+                        <div>
+                            <label class="form-label">上号方式 <span class="text-danger">*</span></label>
+                            <div class="flex gap-4">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="loginMethod" value="账号密码" class="h-4 w-4 text-primary" required>
+                                    <span>账号密码</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="loginMethod" value="扫码登录" class="h-4 w-4 text-primary">
+                                    <span>扫码登录</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 封禁记录 -->
+                        <div>
+                            <label class="form-label">封禁记录 <span class="text-danger">*</span></label>
+                            <div class="flex gap-4">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="banRecord" value="无封禁记录" class="h-4 w-4 text-primary" required>
+                                    <span>无封禁记录</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="banRecord" value="有封禁记录" class="h-4 w-4 text-primary">
+                                    <span>有封禁记录</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 人脸是否本人 -->
+                        <div>
+                            <label class="form-label">人脸是否本人 <span class="text-danger">*</span></label>
+                            <div class="flex gap-4">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="faceAuth" value="是" class="h-4 w-4 text-primary" required>
+                                    <span>是</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="faceAuth" value="否" class="h-4 w-4 text-primary">
+                                    <span>否</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 可配合上号时间段 -->
+                        <div class="md:col-span-2">
+                            <label class="form-label">可配合上号时间段 <span class="text-danger">*</span></label>
+                            <div class="flex gap-4">
+                                <div class="w-1/2">
+                                    <input type="time" name="startTime" class="form-input" required>
+                                    <p class="text-xs text-gray-500 mt-1">开始时间</p>
+                                </div>
+                                <div class="w-1/2">
+                                    <input type="time" name="endTime" class="form-input" required>
+                                    <p class="text-xs text-gray-500 mt-1">结束时间</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 第二部分：游戏资产登记 -->
+                <section>
+                    <h2 class="text-xl font-bold text-dark mb-6 pb-2 border-b border-gray-200">
+                        <i class="fa fa-database text-primary mr-2"></i>游戏资产登记
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- 仓库总资产 -->
+                        <div>
+                            <label class="form-label">仓库总资产（M）<span class="text-danger">*</span></label>
+                            <input type="number" name="totalAssets" id="totalAssets" class="form-input" min="0" step="0.1" required oninput="calculateTotal()">
+                        </div>
+
+                        <!-- 哈夫币纯币 -->
+                        <div>
+                            <label class="form-label">哈夫币纯币（M）<span class="text-danger">*</span></label>
+                            <input type="number" name="hafuCoin" id="hafuCoin" class="form-input" min="0" step="0.1" required oninput="calculateTotal()">
+                            <p class="text-xs text-gray-500 mt-1">100M = 250元</p>
+                        </div>
+
+                        <!-- 训练中心等级 -->
+                        <div>
+                            <label class="form-label">训练中心等级（体力）<span class="text-danger">*</span></label>
+                            <select name="trainingLevel" class="form-select" required>
+                                <option value="">请选择等级</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                            </select>
+                        </div>
+
+                        <!-- 靶场等级 -->
+                        <div>
+                            <label class="form-label">靶场等级（负重）<span class="text-danger">*</span></label>
+                            <select name="shootingLevel" class="form-select" required>
+                                <option value="">请选择等级</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                            </select>
+                        </div>
+
+                        <!-- 顶级安全箱3*3 -->
+                        <div>
+                            <label class="form-label">顶级安全箱3*3 <span class="text-danger">*</span></label>
+                            <div class="flex gap-4 items-center">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="safeBoxType" value="本赛季永久" class="h-4 w-4 text-primary" onclick="toggleSafeBoxDays(false)">
+                                    <span>本赛季永久</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="safeBoxType" value="体验卡" class="h-4 w-4 text-primary" onclick="toggleSafeBoxDays(true)">
+                                    <span>体验卡</span>
+                                </label>
+                            </div>
+                            <div id="safeBoxDaysContainer" class="mt-2 hidden">
+                                <input type="number" name="safeBoxDays" class="form-input" min="1" placeholder="请输入体验卡天数">
+                            </div>
+                        </div>
+
+                        <!-- 段位 -->
+                        <div>
+                            <label class="form-label">段位 <span class="text-danger">*</span></label>
+                            <select name="rank" class="form-select" required>
+                                <option value="">请选择段位</option>
+                                <option value="无段位">无段位</option>
+                                <option value="青铜">青铜</option>
+                                <option value="白银">白银</option>
+                                <option value="黄金">黄金</option>
+                                <option value="铂金">铂金</option>
+                                <option value="钻石">钻石</option>
+                                <option value="黑鹰">黑鹰</option>
+                                <option value="三角洲巅峰">三角洲巅峰</option>
+                            </select>
+                        </div>
+
+                        <!-- 账号等级 -->
+                        <div>
+                            <label class="form-label">账号等级 <span class="text-danger">*</span></label>
+                            <input type="number" name="accountLevel" class="form-input" min="30" max="60" required>
+                            <p class="text-xs text-danger mt-1">提示：低于30级无法寄售</p>
+                        </div>
+
+                        <!-- AWM子弹数量 -->
+                        <div>
+                            <label class="form-label">AWM子弹数量（发）<span class="text-danger">*</span></label>
+                            <input type="number" name="awmBullet" id="awmBullet" class="form-input" min="0" required oninput="calculateTotal()">
+                            <p class="text-xs text-gray-500 mt-1">每发1元</p>
+                        </div>
+
+                        <!-- 红弹数量 -->
+                        <div>
+                            <label class="form-label">红弹总数量（发）<span class="text-danger">*</span></label>
+                            <input type="number" name="redBullet" id="redBullet" class="form-input" min="0" required oninput="calculateTotal()">
+                            <p class="text-xs text-gray-500 mt-1">762*51/762*52/6.8*51红弹，每发0.15元</p>
+                        </div>
+
+                        <!-- 满耐久6级甲 -->
+                        <div>
+                            <label class="form-label">满耐久6级甲（件）<span class="text-danger">*</span></label>
+                            <input type="number" name="level6Armor" id="level6Armor" class="form-input" min="0" required oninput="calculateTotal()">
+                            <p class="text-xs text-gray-500 mt-1">每件3元</p>
+                        </div>
+
+                        <!-- 满耐久6级头 -->
+                        <div>
+                            <label class="form-label">满耐久6级头（件）<span class="text-danger">*</span></label>
+                            <input type="number" name="level6Helmet" id="level6Helmet" class="form-input" min="0" required oninput="calculateTotal()">
+                            <p class="text-xs text-gray-500 mt-1">每件2元</p>
+                        </div>
+
+                        <!-- 绝密KD -->
+                        <div>
+                            <label class="form-label">绝密KD <span class="text-danger">*</span></label>
+                            <input type="number" name="kdRatio" class="form-input" min="0" step="0.01" required>
+                        </div>
+
+                        <!-- 刀皮 -->
+                        <div>
+                            <label class="form-label">刀皮 <span class="text-danger">*</span></label>
+                            <select name="knifeSkin" class="form-select" required>
+                                <option value="">请选择刀皮</option>
+                                <option value="影锋">影锋</option>
+                                <option value="电据惊魂">电据惊魂</option>
+                                <option value="北极星">北极星</option>
+                                <option value="黑海">黑海</option>
+                                <option value="赤霞">赤霞</option>
+                                <option value="怜悯">怜悯</option>
+                                <option value="信条">信条</option>
+                            </select>
+                        </div>
+
+                        <!-- 干员皮肤（多选） -->
+                        <div class="md:col-span-2">
+                            <label class="form-label">干员皮肤（可多选）<span class="text-danger">*</span></label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-40 overflow-y-auto p-2 border border-gray-200 rounded-lg">
+                                <label class="flex items-center gap-2 cursor-pointer p-1 hover:bg-gray-50 rounded">
+                                    <input type="checkbox" name="operatorSkin" value="红狼-蚀金玫瑰" class="h-4 w-4 text-primary">
+                                    <span class="text-sm">红狼-蚀金玫瑰</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer p-1 hover:bg-gray-50 rounded">
+                                    <input type="checkbox" name="operatorSkin" value="红狼-黑鹰坠落" class="h-4 w-4 text-primary">
+                                    <span class="text-sm">红狼-黑鹰坠落</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer p-1 hover:bg-gray-50 rounded">
+                                    <input type="checkbox" name="operatorSkin" value="威龙-蛟龙行动" class="h-4 w-4 text-primary">
+                                    <span class="text-sm">威龙-蛟龙行动</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer p-1 hover:bg-gray-50 rounded">
+                                    <input type="checkbox" name="operatorSkin" value="威龙-铁面判官" class="h-4 w-4 text-primary">
+                                    <span class="text-sm">威龙-铁面判官</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer p-1 hover:bg-gray-50 rounded">
+                                    <input type="checkbox" name="operatorSkin" value="威龙-壮志凌云" class="h-4 w-4 text-primary">
+                                    <span class="text-sm">威龙-壮志凌云</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer p-1 hover:bg-gray-50 rounded">
+                                    <input type="checkbox" name="operatorSkin" value="威龙-吴彦祖" class="h-4 w-4 text-primary">
+                                    <span class="text-sm">威龙-吴彦祖</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer p-1 hover:bg-gray-50 rounded">
+                                    <input type="checkbox" name="operatorSkin" value="蜂医-送葬人" class="h-4 w-4 text-primary">
+                                    <span class="text-sm">蜂医-送葬人</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer p-1 hover:bg-gray-50 rounded">
+                                    <input type="checkbox" name="operatorSkin" value="蜂医-黑鹰坠落" class="h-4 w-4 text-primary">
+                                    <span class="text-sm">蜂医-黑鹰坠落</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer p-1 hover:bg-gray-50 rounded">
+                                    <input type="checkbox" name="operatorSkin" value="蜂医-危险物质" class="h-4 w-4 text-primary">
+                                    <span class="text-sm">蜂医-危险物质</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer p-1 hover:bg-gray-50 rounded">
+                                    <input type="checkbox" name="operatorSkin" value="无名-夜鹰" class="h-4 w-4 text-primary">
+                                    <span class="text-sm">无名-夜鹰</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer p-1 hover:bg-gray-50 rounded">
+                                    <input type="checkbox" name="operatorSkin" value="乌鲁售-黑鹰坠落" class="h-4 w-4 text-primary">
+                                    <span class="text-sm">乌鲁售-黑鹰坠落</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer p-1 hover:bg-gray-50 rounded">
+                                    <input type="checkbox" name="operatorSkin" value="牧羊人-黑鹰坠落" class="h-4 w-4 text-primary">
+                                    <span class="text-sm">牧羊人-黑鹰坠落</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer p-1 hover:bg-gray-50 rounded">
+                                    <input type="checkbox" name="operatorSkin" value="牧羊人-街头之王" class="h-4 w-4 text-primary">
+                                    <span class="text-sm">牧羊人-街头之王</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer p-1 hover:bg-gray-50 rounded">
+                                    <input type="checkbox" name="operatorSkin" value="露娜-黑-天际线" class="h-4 w-4 text-primary">
+                                    <span class="text-sm">露娜-黑-天际线</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer p-1 hover:bg-gray-50 rounded">
+                                    <input type="checkbox" name="operatorSkin" value="蛊-能天使-午夜邮差" class="h-4 w-4 text-primary">
+                                    <span class="text-sm">蛊-能天使-午夜邮差</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer p-1 hover:bg-gray-50 rounded">
+                                    <input type="checkbox" name="operatorSkin" value="骇爪-维什戴尔" class="h-4 w-4 text-primary">
+                                    <span class="text-sm">骇爪-维什戴尔</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer p-1 hover:bg-gray-50 rounded">
+                                    <input type="checkbox" name="operatorSkin" value="骇爪-水墨云图" class="h-4 w-4 text-primary">
+                                    <span class="text-sm">骇爪-水墨云图</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer p-1 hover:bg-gray-50 rounded">
+                                    <input type="checkbox" name="operatorSkin" value="露娜-金牌射手" class="h-4 w-4 text-primary">
+                                    <span class="text-sm">露娜-金牌射手</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer p-1 hover:bg-gray-50 rounded">
+                                    <input type="checkbox" name="operatorSkin" value="深蓝-不破之誓" class="h-4 w-4 text-primary">
+                                    <span class="text-sm">深蓝-不破之誓</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer p-1 hover:bg-gray-50 rounded">
+                                    <input type="checkbox" name="operatorSkin" value="红狼-电锯惊魂" class="h-4 w-4 text-primary">
+                                    <span class="text-sm">红狼-电锯惊魂</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 武器皮肤（多选） -->
+                        <div class="md:col-span-2">
+                            <label class="form-label">武器皮肤（可多选）<span class="text-danger">*</span></label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-40 overflow-y-auto p-2 border border-gray-200 rounded-lg">
+                                <label class="flex items-center gap-2 cursor-pointer p-1 hover:bg-gray-50 rounded">
+                                    <input type="checkbox" name="weaponSkin" value="M7棱镜攻势" class="h-4 w-4 text-primary">
+                                    <span class="text-sm">M7棱镜攻势</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer p-1 hover:bg-gray-50 rounded">
+                                    <input type="checkbox" name="weaponSkin" value="M4棱镜攻势" class="h-4 w-4 text-primary">
+                                    <span class="text-sm">M4棱镜攻势</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer p-1 hover:bg-gray-50 rounded">
+                                    <input type="checkbox" name="weaponSkin" value="K416-命运" class="h-4 w-4 text-primary">
+                                    <span class="text-sm">K416-命运</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer p-1 hover:bg-gray-50 rounded">
+                                    <input type="checkbox" name="weaponSkin" value="SCAR-电玩" class="h-4 w-4 text-primary">
+                                    <span class="text-sm">SCAR-电玩</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer p-1 hover:bg-gray-50 rounded">
+                                    <input type="checkbox" name="weaponSkin" value="腾龙-气象感应" class="h-4 w-4 text-primary">
+                                    <span class="text-sm">腾龙-气象感应</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer p-1 hover:bg-gray-50 rounded">
+                                    <input type="checkbox" name="weaponSkin" value="QBZ95-王牌之剑" class="h-4 w-4 text-primary">
+                                    <span class="text-sm">QBZ95-王牌之剑</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer p-1 hover:bg-gray-50 rounded">
+                                    <input type="checkbox" name="weaponSkin" value="Vctor-中锋枪-美杜莎" class="h-4 w-4 text-primary">
+                                    <span class="text-sm">Vctor-中锋枪-美杜莎</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer p-1 hover:bg-gray-50 rounded">
+                                    <input type="checkbox" name="weaponSkin" value="AS Val突击步枪-悬赏令" class="h-4 w-4 text-primary">
+                                    <span class="text-sm">AS Val突击步枪-悬赏令</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer p-1 hover:bg-gray-50 rounded">
+                                    <input type="checkbox" name="weaponSkin" value="AUG-气象感应" class="h-4 w-4 text-primary">
+                                    <span class="text-sm">AUG-气象感应</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 号主禁止项 -->
+                        <div class="md:col-span-3">
+                            <label class="form-label">号主禁止项 <span class="text-danger">*</span></label>
+                            <textarea name="forbiddenItems" class="form-textarea h-20" placeholder="温馨提示:禁止使用的物品备注一定要写清楚 除开硬币仓库其他东西能不能动用 打手使用是否需要付费 免费活动赠送的抽奖券,如果出现使用或者领取了的情况,无法补偿。租客在租号期间完成任务/活动/对局等获得的奖励，租客有权免费使用。" required></textarea>
+                        </div>
+
+                        <!-- 号主赠送项 -->
+                        <div class="md:col-span-3">
+                            <label class="form-label">号主赠送项</label>
+                            <textarea name="giftItems" class="form-textarea h-16" placeholder="请填写号主赠送的物品/权益"></textarea>
+                        </div>
+
+                        <!-- 备注 -->
+                        <div class="md:col-span-3">
+                            <label class="form-label">备注</label>
+                            <textarea name="remarks" class="form-textarea h-16" placeholder="请填写其他需要说明的信息"></textarea>
+                        </div>
+
+                        <!-- 上传图片 -->
+                        <div class="md:col-span-3">
+                            <label class="form-label">上传图片 <span class="text-danger">*</span></label>
+                            <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-primary transition-colors duration-200">
+                                <input type="file" id="imageUpload" name="images" multiple accept="image/jpeg,image/png" class="hidden">
+                                <label for="imageUpload" class="cursor-pointer">
+                                    <i class="fa fa-cloud-upload text-4xl text-gray-400 mb-2"></i>
+                                    <p class="text-gray-600 mb-1">点击或拖拽文件至此处上传</p>
+                                    <p class="text-xs text-gray-500">支持jpg/png格式 | 温馨提示: 为了避免打手多用东西纠缠不清一定要放仓库和K/D界面,资产界面图片,藏品界面图片,收藏室图片， 如有卡邮件,卡交易行一定要上传截图(如无截图视为没有卡邮件,卡交易行) 藏品界面如无截图视为没有任何物品 卡邮件,卡交易行,藏品如果这里放不下可以在出租后群内补充</p>
+                                </label>
+                                <div id="previewImages" class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-4"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 第三部分：交易信息展示 -->
+                <section>
+                    <h2 class="text-xl font-bold text-dark mb-6 pb-2 border-b border-gray-200">
+                        <i class="fa fa-calculator text-primary mr-2"></i>交易信息计算
+                    </h2>
+                    <div class="bg-gray-50 rounded-lg p-6 border border-gray-200">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <!-- 哈夫币价值（元） -->
+                            <div class="bg-white p-4 rounded-lg shadow-sm">
+                                <p class="text-gray-500 text-sm mb-1">哈夫币价值</p>
+                                <p class="text-xl font-bold text-primary" id="hafuCoinValue">0.00 元</p>
+                            </div>
+
+                            <!-- AWM子弹价值 -->
+                            <div class="bg-white p-4 rounded-lg shadow-sm">
+                                <p class="text-gray-500 text-sm mb-1">AWM子弹价值</p>
+                                <p class="text-xl font-bold text-primary" id="awmBulletValue">0.00 元</p>
+                            </div>
+
+                            <!-- 红弹价值 -->
+                            <div class="bg-white p-4 rounded-lg shadow-sm">
+                                <p class="text-gray-500 text-sm mb-1">红弹价值</p>
+                                <p class="text-xl font-bold text-primary" id="redBulletValue">0.00 元</p>
+                            </div>
+
+                            <!-- 6级甲价值 -->
+                            <div class="bg-white p-4 rounded-lg shadow-sm">
+                                <p class="text-gray-500 text-sm mb-1">6级甲价值</p>
+                                <p class="text-xl font-bold text-primary" id="level6ArmorValue">0.00 元</p>
+                            </div>
+
+                            <!-- 6级头价值 -->
+                            <div class="bg-white p-4 rounded-lg shadow-sm">
+                                <p class="text-gray-500 text-sm mb-1">6级头价值</p>
+                                <p class="text-xl font-bold text-primary" id="level6HelmetValue">0.00 元</p>
+                            </div>
+
+                            <!-- 账号总价值 -->
+                            <div class="bg-white p-4 rounded-lg shadow-sm">
+                                <p class="text-gray-500 text-sm mb-1">账号总价值</p>
+                                <p class="text-xl font-bold text-secondary" id="totalValue">0.00 元</p>
+                            </div>
+
+                            <!-- 总价值换算哈夫币 -->
+                            <div class="bg-white p-4 rounded-lg shadow-sm">
+                                <p class="text-gray-500 text-sm mb-1">总价值（哈夫币）</p>
+                                <p class="text-xl font-bold text-secondary" id="totalHafuCoin">0.00 M</p>
+                            </div>
+
+                            <!-- 预估每日租金 -->
+                            <div class="bg-white p-4 rounded-lg shadow-sm">
+                                <p class="text-gray-500 text-sm mb-1">预估每日租金</p>
+                                <p class="text-xl font-bold text-success" id="dailyRent">0.00 元</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 提交按钮 -->
+                <div class="flex justify-center gap-4 mt-8">
+                    <button type="reset" class="bg-gray-200 text-gray-700 py-3 px-8 rounded-lg font-medium hover:bg-gray-300 transition-all duration-300">
+                        <i class="fa fa-refresh mr-2"></i>重置表单
+                    </button>
+                    <button type="submit" class="btn-primary">
+                        <i class="fa fa-check-circle mr-2"></i>提交登记
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-8 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p class="mb-2">© 2026 三角洲账号出租登记系统 - 所有权利保留</p>
+            <p class="text-sm text-gray-400">结算比值：1元 = 0.4M哈夫币 | 默认租期：10M哈夫币 = 1天</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript 逻辑 -->
+    <script>
+        // 安全箱体验卡天数显示/隐藏
+        function toggleSafeBoxDays(show) {
+            const container = document.getElementById('safeBoxDaysContainer');
+            if (show) {
+                container.classList.remove('hidden');
+                container.querySelector('input').setAttribute('required', 'required');
+            } else {
+                container.classList.add('hidden');
+                container.querySelector('input').removeAttribute('required');
+            }
+        }
+
+        // 计算资产总价值
+        function calculateTotal() {
+            // 获取输入值
+            const hafuCoin = parseFloat(document.getElementById('hafuCoin').value) || 0;
+            const awmBullet = parseInt(document.getElementById('awmBullet').value) || 0;
+            const redBullet = parseInt(document.getElementById('redBullet').value) || 0;
+            const level6Armor = parseInt(document.getElementById('level6Armor').value) || 0;
+            const level6Helmet = parseInt(document.getElementById('level6Helmet').value) || 0;
+
+            // 计算各项价值
+            const hafuCoinValue = (hafuCoin / 100) * 250; // 100M = 250元
+            const awmBulletValue = awmBullet * 1; // 每发1元
+            const redBulletValue = redBullet * 0.15; // 每发0.15元
+            const level6ArmorValue = level6Armor * 3; // 每件3元
+            const level6HelmetValue = level6Helmet * 2; // 每件2元
+
+            // 计算总价值
+            const totalValue = hafuCoinValue + awmBulletValue + redBulletValue + level6ArmorValue + level6HelmetValue;
+            // 总价值换算哈夫币（1元=0.4M）
+            const totalHafuCoin = totalValue * 0.4;
+            // 预估每日租金（10M=1天 → 每日租金=总价值/（总哈夫币/10））
+            const dailyRent = totalHafuCoin >= 10 ? totalValue / (totalHafuCoin / 10) : 0;
+
+            // 更新显示
+            document.getElementById('hafuCoinValue').textContent = hafuCoinValue.toFixed(2) + ' 元';
+            document.getElementById('awmBulletValue').textContent = awmBulletValue.toFixed(2) + ' 元';
+            document.getElementById('redBulletValue').textContent = redBulletValue.toFixed(2) + ' 元';
+            document.getElementById('level6ArmorValue').textContent = level6ArmorValue.toFixed(2) + ' 元';
+            document.getElementById('level6HelmetValue').textContent = level6HelmetValue.toFixed(2) + ' 元';
+            document.getElementById('totalValue').textContent = totalValue.toFixed(2) + ' 元';
+            document.getElementById('totalHafuCoin').textContent = totalHafuCoin.toFixed(2) + ' M';
+            document.getElementById('dailyRent').textContent = dailyRent.toFixed(2) + ' 元';
+        }
+
+        // 图片上传预览
+        document.getElementById('imageUpload').addEventListener('change', function(e) {
+            const files = e.target.files;
+            const previewContainer = document.getElementById('previewImages');
+            previewContainer.innerHTML = '';
+
+            if (files.length > 0) {
+                for (let i = 0; i < files.length; i++) {
+                    const file = files[i];
+                    const reader = new FileReader();
+
+                    reader.onload = function(event) {
+                        const imgDiv = document.createElement('div');
+                        imgDiv.className = 'relative group';
+
+                        const img = document.createElement('img');
+                        img.src = event.target.result;
+                        img.className = 'w-full h-24 object-cover rounded-lg border border-gray-200';
+
+                        const deleteBtn = document.createElement('button');
+                        deleteBtn.className = 'absolute top-1 right-1 bg-danger/80 text-white rounded-full w-6 h-6 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200';
+                        deleteBtn.innerHTML = '<i class="fa fa-times"></i>';
+                        deleteBtn.onclick = function() {
+                            imgDiv.remove();
+                            // 这里可以添加删除文件的逻辑
+                        };
+
+                        imgDiv.appendChild(img);
+                        imgDiv.appendChild(deleteBtn);
+                        previewContainer.appendChild(imgDiv);
+                    };
+
+                    reader.readAsDataURL(file);
+                }
+            }
+        });
+
+        // 表单提交处理
+        document.getElementById('accountForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 表单验证（浏览器自带验证已处理）
+            // 获取表单数据
+            const formData = new FormData(this);
+            
+            // 处理多选的干员皮肤和武器皮肤
+            const operatorSkins = [];
+            document.querySelectorAll('input[name="operatorSkin"]:checked').forEach(checkbox => {
+                operatorSkins.push(checkbox.value);
+            });
+            formData.set('operatorSkin', operatorSkins.join(', '));
+
+            const weaponSkins = [];
+            document.querySelectorAll('input[name="weaponSkin"]:checked').forEach(checkbox => {
+                weaponSkins.push(checkbox.value);
+            });
+            formData.set('weaponSkin', weaponSkins.join(', '));
+
+            // 这里可以添加表单数据提交到服务器的逻辑
+            // 示例：打印表单数据到控制台
+            console.log('表单提交数据：');
+            for (let [key, value] of formData.entries()) {
+                console.log(`${key}: ${value}`);
+            }
+
+            // 提交成功提示
+            alert('账号信息登记提交成功！');
+            
+            // 可选：重置表单
+            // this.reset();
+            // document.getElementById('previewImages').innerHTML = '';
+            // calculateTotal();
+        });
+
+        // 初始化计算
+        calculateTotal();
+    </script>
+</body>
+</html>
